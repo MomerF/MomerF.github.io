@@ -24,10 +24,10 @@
 
   // Light-mode EDA silicon palette (Cobalt M1, Copper M2, Emerald Diffusion, Violet Poly)
   const LAYERS = [
-    { stroke: 'rgba(37, 99, 235, 0.14)', pulse: '#2563eb' },
-    { stroke: 'rgba(180, 83, 9, 0.13)',  pulse: '#d97706' },
-    { stroke: 'rgba(5, 150, 105, 0.13)', pulse: '#059669' },
-    { stroke: 'rgba(124, 58, 237, 0.11)', pulse: '#7c3aed' }
+    { stroke: 'rgba(37, 99, 235, 0.24)', pulse: '#2563eb' },
+    { stroke: 'rgba(180, 83, 9, 0.22)',  pulse: '#d97706' },
+    { stroke: 'rgba(5, 150, 105, 0.22)', pulse: '#059669' },
+    { stroke: 'rgba(124, 58, 237, 0.18)', pulse: '#7c3aed' }
   ];
 
   let traces = [];
@@ -130,8 +130,8 @@
       clockPhase += 0.45;
 
       // A. Subtle RTL Timing Waveform Strip near bottom edge
-      drawDigitalWaveform(H - 26, 'CLK_400MHz', 0.9, 0, 'rgba(37, 99, 235, 0.14)');
-      drawDigitalWaveform(H - 52, 'TX_DATA_BUS', 0.55, 18, 'rgba(180, 83, 9, 0.11)');
+      drawDigitalWaveform(H - 26, 'CLK_400MHz', 0.9, 0, 'rgba(37, 99, 235, 0.26)');
+      drawDigitalWaveform(H - 52, 'TX_DATA_BUS', 0.55, 18, 'rgba(180, 83, 9, 0.22)');
 
       // B. Floorplan Macro & Analog Layout Blocks
       for (const m of macros) {
