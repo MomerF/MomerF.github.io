@@ -3,54 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mohammed Omer Farooq | ASIC Physical Design &amp; VLSI Portfolio</title>
+  <title>Mohammed Omer Farooq — ASIC Physical Design &amp; VLSI Portfolio</title>
   <meta name="description" content="M.Tech VLSI Design &amp; Embedded Systems portfolio of Mohammed Omer Farooq — ASIC Physical Design (RTL-to-GDSII, PnR, STA, DRC/LVS), Analog &amp; Custom IC Layout (Cadence Virtuoso), and RFSoC ZU49DR Hardware." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Animated VLSI Silicon Routing & Circuit Canvas Background -->
-  <canvas id="vlsi-bg" aria-hidden="true"></canvas>
-
-  <!-- Subtle Floating Schematic Watermarks (D-FF, CMOS TG Latch, Floorplan Grid) -->
-  <div class="schematic-overlay" aria-hidden="true">
-    <!-- D-Flip-Flop Symbol (Top Right) -->
-    <svg class="schem-svg schem-dff" viewBox="0 0 220 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="60" y="25" width="100" height="110" rx="4" stroke="currentColor" stroke-width="1.5"/>
-      <line x1="15" y1="55" x2="60" y2="55" stroke="currentColor" stroke-width="1.5"/>
-      <line x1="15" y1="105" x2="60" y2="105" stroke="currentColor" stroke-width="1.5"/>
-      <polygon points="60,97 74,105 60,113" stroke="currentColor" stroke-width="1.5" fill="none"/>
-      <line x1="160" y1="55" x2="205" y2="55" stroke="currentColor" stroke-width="1.5"/>
-      <circle cx="166" cy="105" r="5" stroke="currentColor" stroke-width="1.5"/>
-      <line x1="171" y1="105" x2="205" y2="105" stroke="currentColor" stroke-width="1.5"/>
-      <line x1="110" y1="5" x2="110" y2="25" stroke="currentColor" stroke-width="1.5"/>
-      <text x="70" y="60" fill="currentColor" font-family="JetBrains Mono" font-size="13">D</text>
-      <text x="80" y="109" fill="currentColor" font-family="JetBrains Mono" font-size="11">CLK</text>
-      <text x="140" y="60" fill="currentColor" font-family="JetBrains Mono" font-size="13">Q</text>
-      <text x="136" y="109" fill="currentColor" font-family="JetBrains Mono" font-size="12">Q̄</text>
-      <text x="97" y="18" fill="currentColor" font-family="JetBrains Mono" font-size="10">RST</text>
+  <!-- Subtle CAD Blueprint Line-Art Watermarks (Static, Crisp, Low-Contrast) -->
+  <div class="blueprint-marks" aria-hidden="true">
+    <svg class="bp-svg bp-dff" viewBox="0 0 220 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="60" y="25" width="100" height="110" rx="2" stroke="currentColor" stroke-width="1.2"/>
+      <line x1="15" y1="55" x2="60" y2="55" stroke="currentColor" stroke-width="1.2"/>
+      <line x1="15" y1="105" x2="60" y2="105" stroke="currentColor" stroke-width="1.2"/>
+      <polygon points="60,97 73,105 60,113" stroke="currentColor" stroke-width="1.2" fill="none"/>
+      <line x1="160" y1="55" x2="205" y2="55" stroke="currentColor" stroke-width="1.2"/>
+      <circle cx="166" cy="105" r="5" stroke="currentColor" stroke-width="1.2"/>
+      <line x1="171" y1="105" x2="205" y2="105" stroke="currentColor" stroke-width="1.2"/>
+      <line x1="110" y1="6" x2="110" y2="25" stroke="currentColor" stroke-width="1.2"/>
+      <text x="70" y="60" fill="currentColor" font-family="JetBrains Mono" font-size="12">D</text>
+      <text x="79" y="109" fill="currentColor" font-family="JetBrains Mono" font-size="10">CLK</text>
+      <text x="142" y="60" fill="currentColor" font-family="JetBrains Mono" font-size="12">Q</text>
+      <text x="139" y="109" fill="currentColor" font-family="JetBrains Mono" font-size="11">Q̄</text>
+      <text x="98" y="18" fill="currentColor" font-family="JetBrains Mono" font-size="9">RST</text>
     </svg>
 
-    <!-- CMOS Transmission-Gate / Cross-Coupled Latch (Bottom Left) -->
-    <svg class="schem-svg schem-latch" viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Top Inverter -->
-      <polygon points="75,35 125,55 75,75" stroke="currentColor" stroke-width="1.5"/>
-      <circle cx="131" cy="55" r="5" stroke="currentColor" stroke-width="1.5"/>
-      <!-- Bottom Inverter (reverse feedback) -->
-      <polygon points="145,95 95,115 145,135" stroke="currentColor" stroke-width="1.5"/>
-      <circle cx="89" cy="115" r="5" stroke="currentColor" stroke-width="1.5"/>
-      <!-- Feedback wires -->
-      <polyline points="136,55 170,55 170,115 145,115" stroke="currentColor" stroke-width="1.5"/>
-      <polyline points="84,115 50,115 50,55 75,55" stroke="currentColor" stroke-width="1.5"/>
-      <line x1="20" y1="55" x2="50" y2="55" stroke="currentColor" stroke-width="1.5"/>
-      <line x1="170" y1="55" x2="215" y2="55" stroke="currentColor" stroke-width="1.5"/>
-      <circle cx="50" cy="55" r="3" fill="currentColor"/>
-      <circle cx="170" cy="55" r="3" fill="currentColor"/>
-      <text x="20" y="47" fill="currentColor" font-family="JetBrains Mono" font-size="11">IN</text>
-      <text x="186" y="47" fill="currentColor" font-family="JetBrains Mono" font-size="11">OUT</text>
-      <text x="68" y="152" fill="currentColor" font-family="JetBrains Mono" font-size="10">CROSS-COUPLED LATCH</text>
+    <svg class="bp-svg bp-latch" viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="75,35 125,55 75,75" stroke="currentColor" stroke-width="1.2"/>
+      <circle cx="131" cy="55" r="5" stroke="currentColor" stroke-width="1.2"/>
+      <polygon points="145,95 95,115 145,135" stroke="currentColor" stroke-width="1.2"/>
+      <circle cx="89" cy="115" r="5" stroke="currentColor" stroke-width="1.2"/>
+      <polyline points="136,55 170,55 170,115 145,115" stroke="currentColor" stroke-width="1.2"/>
+      <polyline points="84,115 50,115 50,55 75,55" stroke="currentColor" stroke-width="1.2"/>
+      <line x1="20" y1="55" x2="50" y2="55" stroke="currentColor" stroke-width="1.2"/>
+      <line x1="170" y1="55" x2="215" y2="55" stroke="currentColor" stroke-width="1.2"/>
+      <circle cx="50" cy="55" r="2.5" fill="currentColor"/>
+      <circle cx="170" cy="55" r="2.5" fill="currentColor"/>
+      <text x="20" y="47" fill="currentColor" font-family="JetBrains Mono" font-size="10">IN</text>
+      <text x="188" y="47" fill="currentColor" font-family="JetBrains Mono" font-size="10">OUT</text>
     </svg>
   </div>
 
@@ -58,8 +49,8 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand">
-        <span class="brand-chip"></span>
-        <span class="brand-text">OMER<span class="accent">.VLSI</span></span>
+        <span class="brand-mark">MOF</span>
+        <span class="brand-name">Mohammed Omer Farooq</span>
       </a>
       <nav class="nav-links" aria-label="Main Navigation">
         <a href="#flow">RTL-to-GDSII</a>
@@ -68,225 +59,242 @@
         <a href="#skills">Toolchain</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a href="https://github.com/MomerF" target="_blank" rel="noopener" class="nav-cta">GitHub ↗</a>
+      <div class="nav-actions">
+        <a href="https://github.com/MomerF" target="_blank" rel="noopener" class="nav-link-btn">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/mohammed-omer-farooq-208276237" target="_blank" rel="noopener" class="nav-cta">LinkedIn ↗</a>
+      </div>
     </div>
   </header>
 
   <main id="top">
     <!-- Hero Section -->
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="status-pill">
-            <span class="pulse-dot"></span>
-            Open to ASIC Physical Design, Analog Layout &amp; VLSI Roles
-          </div>
-          <h1>Mohammed Omer <span class="gradient-text">Farooq</span></h1>
-          <p class="hero-subtitle">
-            M.Tech in VLSI Design &amp; Embedded Systems <span class="sep">|</span>
-            <strong>ASIC Physical Design (RTL-to-GDSII)</strong> &bull;
-            <strong>Analog &amp; Custom IC Layout</strong> &bull;
-            <strong>RFSoC ZU49DR Hardware</strong>
-          </p>
-          <p class="hero-desc">
-            Specializing in back-end <strong>ASIC Physical Design</strong> (Floorplanning, Placement, CTS, Routing, STA, ECO Timing Closure, DRC/LVS) and <strong>Analog / Custom IC Layout</strong> in Cadence Virtuoso, backed by hands-on <strong>RFSoC ZU49DR Pure VHDL &amp; Vitis HLS</strong> hardware experience at <strong>ISRO–ISTRAC</strong> &amp; <strong>FalconX</strong>.
-          </p>
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">Explore Projects</a>
-            <a href="https://www.linkedin.com/in/mohammed-omer-farooq-208276237" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn ↗</a>
-            <a href="https://github.com/MomerF" target="_blank" rel="noopener" class="btn btn-outline">GitHub ↗</a>
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="availability-badge">
+              <span class="avail-dot"></span>
+              Open to ASIC Physical Design, Analog Layout &amp; VLSI Roles
+            </div>
+            <h1>Mohammed Omer Farooq</h1>
+            <p class="hero-role">
+              M.Tech VLSI Design &amp; Embedded Systems &middot;
+              <span>ASIC Physical Design (RTL-to-GDSII) &amp; Analog / Custom IC Layout</span>
+            </p>
+            <p class="hero-summary">
+              Focused on back-end <strong>ASIC Physical Design</strong> (Floorplanning, Placement, CTS, Routing, STA, ECO Timing Closure, DRC/LVS) and <strong>Analog / Custom IC Layout</strong> in Cadence Virtuoso, complemented by hands-on <strong>RFSoC ZU49DR Pure VHDL &amp; Vitis HLS</strong> hardware experience at <strong>ISRO–ISTRAC</strong> &amp; <strong>FalconX</strong>.
+            </p>
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary">View Projects</a>
+              <a href="https://www.linkedin.com/in/mohammed-omer-farooq-208276237" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn ↗</a>
+              <a href="https://github.com/MomerF" target="_blank" rel="noopener" class="btn btn-secondary">GitHub ↗</a>
+              <a href="mailto:contact.omers.bus@gmail.com" class="btn btn-ghost">Email Me</a>
+            </div>
           </div>
 
-          <!-- Key Silicon Metrics Strip -->
-          <div class="metrics-strip">
-            <div class="metric-box">
-              <span class="metric-val">28nm–180nm</span>
-              <span class="metric-label">CMOS Nodes (ICC &amp; Virtuoso)</span>
+          <aside class="profile-card">
+            <div class="profile-top">
+              <img src="profile_avatar.png" alt="Mohammed Omer Farooq" class="profile-photo" />
+              <div>
+                <div class="profile-eyebrow">DSCE, BENGALURU</div>
+                <div class="profile-title">M.Tech VLSI Candidate</div>
+                <div class="profile-loc">Bengaluru, Karnataka, India</div>
+              </div>
             </div>
-            <div class="metric-box">
-              <span class="metric-val">75%</span>
-              <span class="metric-label">Adiabatic MUX Power Saved</span>
-            </div>
-            <div class="metric-box">
-              <span class="metric-val">15 / 15</span>
-              <span class="metric-label">RFSoC ZU49DR Lab Tests</span>
-            </div>
-            <div class="metric-box">
-              <span class="metric-val">50K+</span>
-              <span class="metric-label">Std Cells (~400 MHz PnR)</span>
-            </div>
-          </div>
+            <dl class="profile-specs">
+              <div class="spec-row">
+                <dt>Primary Focus</dt>
+                <dd>Physical Design &amp; Analog Layout</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Project Trainee</dt>
+                <dd>ISRO–ISTRAC (RFSoC ZU49DR)</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Hardware Intern</dt>
+                <dd>FalconX Electro Technologies</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Recognition</dt>
+                <dd>VLSID 2027 Conference Fellow</dd>
+              </div>
+            </dl>
+          </aside>
         </div>
 
-        <!-- Die / Profile Card -->
-        <div class="hero-card">
-          <div class="die-frame">
-            <div class="die-corner tl"></div>
-            <div class="die-corner tr"></div>
-            <div class="die-corner bl"></div>
-            <div class="die-corner br"></div>
-            <div class="avatar-wrap">
-              <img src="profile_avatar.png" alt="Mohammed Omer Farooq" class="avatar-img" />
-            </div>
-            <div class="die-meta">
-              <div class="die-tag">M.TECH VLSI • DSCE BENGALURU</div>
-              <div class="die-row"><span>Primary Focus</span><strong>Physical Design &amp; Analog Layout</strong></div>
-              <div class="die-row"><span>Current Role</span><strong>Project Trainee @ ISRO–ISTRAC</strong></div>
-              <div class="die-row"><span>Industry Intern</span><strong>FalconX Electro Technologies</strong></div>
-              <div class="die-row"><span>Location</span><strong>Bengaluru, India</strong></div>
-            </div>
+        <!-- Clean Hairline Metrics Strip -->
+        <div class="metrics-bar">
+          <div class="metric-item">
+            <span class="metric-val">28nm – 180nm</span>
+            <span class="metric-label">CMOS Process Nodes (ICC &amp; Virtuoso)</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-val">50K+ Cells</span>
+            <span class="metric-label">~400 MHz Multi-Clock Block PnR</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-val">75% Saved</span>
+            <span class="metric-label">Adiabatic 2:1 TG-MUX Power Reduction</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-val">15 / 15 Pass</span>
+            <span class="metric-label">RFSoC ZU49DR Spectrum Analyzer Tests</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Interactive RTL-to-GDSII & Custom IC Flow Explorer -->
-    <section id="flow" class="section">
+    <!-- Interactive RTL-to-GDSII Flow Explorer -->
+    <section id="flow" class="section section-tinted">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker">// SILICON IMPLEMENTATION PIPELINE</span>
-          <h2>Interactive RTL-to-GDSII &amp; Custom IC Flow</h2>
-          <p>Click any stage in the industry VLSI flow to inspect my hands-on tools, methodology, and projects.</p>
+          <span class="section-label">SILICON IMPLEMENTATION FLOW</span>
+          <h2>RTL-to-GDSII &amp; Custom IC Workflow</h2>
+          <p>Select any stage below to review the EDA tools, signoff checks, and hands-on deliverables from my training and projects.</p>
         </div>
 
-        <div class="flow-pipeline" role="tablist" aria-label="VLSI Design Flow Stages">
-          <button class="flow-node active" data-stage="rtl" role="tab" aria-selected="true">
-            <span class="node-idx">01</span>
-            <span class="node-title">RTL &amp; Verify</span>
+        <div class="stepper" role="tablist" aria-label="VLSI Design Flow Stages">
+          <button class="step-btn active" data-stage="rtl" role="tab" aria-selected="true">
+            <span class="step-num">01</span>
+            <span class="step-name">RTL &amp; Verify</span>
           </button>
-          <span class="flow-wire"></span>
-          <button class="flow-node" data-stage="synth" role="tab">
-            <span class="node-idx">02</span>
-            <span class="node-title">Synthesis</span>
+          <button class="step-btn" data-stage="synth" role="tab">
+            <span class="step-num">02</span>
+            <span class="step-name">Synthesis</span>
           </button>
-          <span class="flow-wire"></span>
-          <button class="flow-node" data-stage="floorplan" role="tab">
-            <span class="node-idx">03</span>
-            <span class="node-title">Floorplan &amp; PG</span>
+          <button class="step-btn" data-stage="floorplan" role="tab">
+            <span class="step-num">03</span>
+            <span class="step-name">Floorplan &amp; PG</span>
           </button>
-          <span class="flow-wire"></span>
-          <button class="flow-node" data-stage="pnr" role="tab">
-            <span class="node-idx">04</span>
-            <span class="node-title">Place, CTS &amp; Route</span>
+          <button class="step-btn" data-stage="pnr" role="tab">
+            <span class="step-num">04</span>
+            <span class="step-name">Place, CTS &amp; Route</span>
           </button>
-          <span class="flow-wire"></span>
-          <button class="flow-node" data-stage="sta" role="tab">
-            <span class="node-idx">05</span>
-            <span class="node-title">STA &amp; ECO</span>
+          <button class="step-btn" data-stage="sta" role="tab">
+            <span class="step-num">05</span>
+            <span class="step-name">STA &amp; ECO</span>
           </button>
-          <span class="flow-wire"></span>
-          <button class="flow-node" data-stage="signoff" role="tab">
-            <span class="node-idx">06</span>
-            <span class="node-title">DRC/LVS &amp; Analog</span>
+          <button class="step-btn" data-stage="signoff" role="tab">
+            <span class="step-num">06</span>
+            <span class="step-name">DRC/LVS &amp; Analog</span>
           </button>
         </div>
 
-        <div id="flow-detail" class="flow-detail-card">
-          <!-- Populated dynamically by script.js -->
+        <div id="flow-detail" class="flow-panel">
+          <!-- Populated by script.js -->
         </div>
       </div>
     </section>
 
-    <!-- Experience & Education -->
-    <section id="experience" class="section section-alt">
+    <!-- Experience, Education & Honors -->
+    <section id="experience" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker">// EXPERIENCE &amp; TRAINING</span>
+          <span class="section-label">EXPERIENCE &amp; TRAINING</span>
           <h2>Industry Internships &amp; Physical Design Training</h2>
         </div>
 
-        <div class="timeline">
-          <article class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-card">
-              <div class="tl-header">
-                <div>
-                  <h3>Project Trainee — RFSoC Hardware</h3>
-                  <p class="tl-org">ISRO Telemetry, Tracking and Command Network (ISTRAC) &bull; Bengaluru</p>
-                </div>
-                <span class="tl-date">Aug 2026 – Present</span>
-              </div>
+        <div class="exp-list">
+          <article class="exp-row">
+            <div class="exp-meta">
+              <span class="exp-date">Aug 2026 – Present</span>
+              <span class="exp-loc">Bengaluru &middot; On-site</span>
+            </div>
+            <div class="exp-body">
+              <h3>Project Trainee — RFSoC Hardware</h3>
+              <p class="exp-org">ISRO Telemetry, Tracking and Command Network (ISTRAC)</p>
               <ul>
                 <li>Designing and validating an L/S-band <strong>Telemetry Modulation Simulator (PCM, BPSK, PM)</strong> in <strong>100% pure VHDL RTL</strong> targeting AMD/Xilinx <strong>RFSoC ZU49DR</strong> (Vivado).</li>
-                <li>Validated carrier accuracy, spectral mask compliance, and modulation quality across <strong>15/15 hardware test cases</strong> on a <strong>RIGOL DSA832E</strong> spectrum analyzer.</li>
+                <li>Validated carrier accuracy, spectral mask compliance, and modulation fidelity across <strong>15/15 hardware test cases</strong> on a <strong>RIGOL DSA832E</strong> spectrum analyzer.</li>
                 <li>Extending the pure-VHDL hardware architecture toward QPSK/OQPSK modes, LEO Doppler ramp modeling, and closed-loop BER characterization.</li>
               </ul>
             </div>
           </article>
 
-          <article class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-card">
-              <div class="tl-header">
-                <div>
-                  <h3>Hardware Intern</h3>
-                  <p class="tl-org">FalconX Electro Technologies Pvt. Ltd. &bull; Bengaluru</p>
-                </div>
-                <span class="tl-date">Sep 2026 – Present</span>
-              </div>
+          <article class="exp-row">
+            <div class="exp-meta">
+              <span class="exp-date">Sep 2026 – Present</span>
+              <span class="exp-loc">Bengaluru &middot; On-site</span>
+            </div>
+            <div class="exp-body">
+              <h3>Hardware Intern</h3>
+              <p class="exp-org">FalconX Electro Technologies Pvt. Ltd.</p>
               <ul>
-                <li>Working on Zynq UltraScale+ RFSoC ZU49DR hardware integration, RF-DAC signal chain bring-up, and spectrum analyzer validation.</li>
-                <li>Developed <strong>Vitis HLS (C/C++)</strong> multi-waveform telemetry prototypes (<strong>SOQPSK-TG, OFDM, OTFS</strong>) with <strong>Mach 1–5 Doppler</strong> channel modeling and <strong>&plusmn;0.05 dB</strong> digital gain control.</li>
-                <li>Collaborating on Vivado timing closure, ILA debugging, and hardware-in-the-loop verification.</li>
+                <li>Supporting Zynq UltraScale+ RFSoC ZU49DR hardware integration, RF-DAC signal chain testing, and spectrum analyzer validation.</li>
+                <li>Prototyped <strong>Vitis HLS (C/C++)</strong> multi-waveform telemetry blocks (<strong>SOQPSK-TG, OFDM, OTFS</strong>) with <strong>Mach 1–5 Doppler</strong> channel modeling and <strong>&plusmn;0.05 dB</strong> digital gain control.</li>
+                <li>Collaborating on Vivado timing closure, ILA debugging, and hardware-in-the-loop bring-up.</li>
               </ul>
             </div>
           </article>
 
-          <article class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-card">
-              <div class="tl-header">
-                <div>
-                  <h3>Physical Design Trainee (RTL-to-GDSII)</h3>
-                  <p class="tl-org">Takshila Institute of VLSI Technologies &bull; Bengaluru</p>
-                </div>
-                <span class="tl-date">Jan 2025 – Jul 2025</span>
-              </div>
+          <article class="exp-row">
+            <div class="exp-meta">
+              <span class="exp-date">Jan 2025 – Jul 2025</span>
+              <span class="exp-loc">Bengaluru &middot; On-site</span>
+            </div>
+            <div class="exp-body">
+              <h3>Physical Design Trainee (RTL-to-GDSII)</h3>
+              <p class="exp-org">Takshila Institute of VLSI Technologies</p>
               <ul>
-                <li>Executed full block-level <strong>ASIC Physical Design</strong> in <strong>Synopsys IC Compiler (ICC)</strong> for multiclock designs (<strong>~400 MHz</strong>, <strong>50K+ standard cells</strong>, multiple macros) across <strong>28nm &amp; 32nm</strong> nodes.</li>
-                <li>Performed iterative floorplanning, I/O &amp; power grid planning, placement optimization, Clock Tree Synthesis (CTS), routing, DRC/LVS verification, and <strong>ECO timing closure</strong>.</li>
+                <li>Executed end-to-end block-level <strong>ASIC Physical Design</strong> in <strong>Synopsys IC Compiler (ICC)</strong> for multiclock designs (<strong>~400 MHz</strong>, <strong>50K+ standard cells</strong>, multiple macros) across <strong>28nm &amp; 32nm</strong> nodes.</li>
+                <li>Performed iterative floorplanning, I/O &amp; power grid planning, placement optimization, Clock Tree Synthesis (CTS), detail routing, DRC/LVS verification, and <strong>ECO timing closure</strong>.</li>
               </ul>
             </div>
           </article>
         </div>
 
-        <!-- Education Strip -->
-        <div class="edu-grid">
-          <div class="edu-card">
-            <span class="edu-badge">M.Tech (2025 – 2027)</span>
-            <h4>VLSI Design &amp; Embedded Systems</h4>
-            <p>Dayananda Sagar College of Engineering (DSCE), Bengaluru &bull; Ongoing (3rd Sem)</p>
+        <!-- Education & Honors Grid -->
+        <div class="subgrid-2">
+          <div>
+            <h3 class="sub-heading">Education</h3>
+            <div class="info-stack">
+              <div class="info-card">
+                <div class="info-top">
+                  <strong>M.Tech — VLSI Design &amp; Embedded Systems</strong>
+                  <span class="mono-tag">2025 – 2027</span>
+                </div>
+                <p>Dayananda Sagar College of Engineering (DSCE), Bengaluru &middot; Ongoing (3rd Sem)</p>
+              </div>
+              <div class="info-card">
+                <div class="info-top">
+                  <strong>B.Tech — Electronics &amp; Communication Engineering</strong>
+                  <span class="mono-tag">2020 – 2024</span>
+                </div>
+                <p>M. S. Ramaiah University of Applied Sciences (MSRUAS), Bengaluru &middot; CGPA 7.88</p>
+              </div>
+            </div>
           </div>
-          <div class="edu-card">
-            <span class="edu-badge">B.Tech (2020 – 2024)</span>
-            <h4>Electronics &amp; Communication Engineering</h4>
-            <p>M. S. Ramaiah University of Applied Sciences (MSRUAS), Bengaluru &bull; CGPA 7.88</p>
-          </div>
-        </div>
 
-        <!-- Honors, Fellowship & Certifications -->
-        <div class="edu-grid" style="margin-top: 18px;">
-          <div class="edu-card">
-            <span class="edu-badge" style="color: var(--amber);">HONOR / FELLOWSHIP &bull; JAN 2–6, 2027</span>
-            <h4>VLSID 2027 Conference Fellowship</h4>
-            <p>Selected for the VLSID 2027 Fellowship to attend the 40th International Conference on VLSI Design &amp; Embedded Systems (Jan 2–6, 2027).</p>
-          </div>
-          <div class="edu-card">
-            <span class="edu-badge" style="color: var(--cyan);">SKILL DEVELOPMENT &bull; JAN 27–31, 2026</span>
-            <h4>VLSI Design Hands-on Session — C2S EDA Tool (Cadence)</h4>
-            <p>5-Day Skill Development Programme organized by Dept. of ECE, DSCE in association with <strong>NxtGate Semiconductors, Bengaluru</strong>, plus <strong>Analog VLSI Design &amp; Layout Workshop</strong> (DSCE).</p>
+          <div>
+            <h3 class="sub-heading">Honors, Fellowship &amp; Workshops</h3>
+            <div class="info-stack">
+              <div class="info-card highlight-card">
+                <div class="info-top">
+                  <strong>VLSID 2027 Conference Fellowship</strong>
+                  <span class="mono-tag accent-tag">Jan 2–6, 2027</span>
+                </div>
+                <p>Selected fellow for the 40th International Conference on VLSI Design &amp; Embedded Systems.</p>
+              </div>
+              <div class="info-card">
+                <div class="info-top">
+                  <strong>C2S EDA Tool – CADENCE (5-Day Programme)</strong>
+                  <span class="mono-tag">Jan 27–31, 2026</span>
+                </div>
+                <p>Organized by Dept. of ECE, DSCE &amp; <strong>NxtGate Semiconductors, Bengaluru</strong>, plus <strong>Analog VLSI Design &amp; Layout Workshop</strong> (DSCE).</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Projects Section (Most Recent -> Oldest) -->
-    <section id="projects" class="section">
+    <section id="projects" class="section section-tinted">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker">// TECHNICAL PORTFOLIO (MOST RECENT → OLDEST)</span>
+          <span class="section-label">SELECTED PORTFOLIO (MOST RECENT &rarr; OLDEST)</span>
           <h2>VLSI, Physical Design &amp; Hardware Projects</h2>
-          <p>Click any schematic or simulation plot to zoom in, or filter by engineering domain.</p>
+          <p>Filter by engineering domain or click any Cadence Virtuoso schematic, waveform, or simulation dashboard to inspect full resolution.</p>
         </div>
 
         <div class="filter-bar" role="group" aria-label="Filter projects">
@@ -297,11 +305,11 @@
         </div>
 
         <div class="projects-grid">
-          <!-- 1. RFSoC ZU49DR (Aug 2026 - Present) -->
+          <!-- 1 -->
           <article class="proj-card" data-category="rtl">
             <div class="proj-top">
               <span class="proj-date">Aug 2026 – Present</span>
-              <span class="proj-badge badge-rtl">RFSoC / VHDL &amp; HLS</span>
+              <span class="proj-pill pill-rtl">RFSoC &middot; VHDL &amp; HLS</span>
             </div>
             <h3>RFSoC ZU49DR Telemetry &amp; Multi-Waveform Simulators</h3>
             <p class="proj-desc">
@@ -311,18 +319,18 @@
             <div class="proj-tags">
               <span>RFSoC ZU49DR</span><span>Pure VHDL</span><span>Vitis HLS</span><span>Vivado</span><span>NDA-Safe</span>
             </div>
-            <div class="proj-links">
+            <div class="proj-footer">
               <a href="https://github.com/MomerF/rfsoc-zu49dr-telemetry-showcase" target="_blank" rel="noopener">View NDA-Safe Showcase ↗</a>
             </div>
           </article>
 
-          <!-- 2. Adiabatic 2:1 TG-MUX (2026) -->
-          <article class="proj-card has-media" data-category="pd">
+          <!-- 2 -->
+          <article class="proj-card" data-category="pd">
             <div class="proj-top">
               <span class="proj-date">Apr 2026 – Jul 2026</span>
-              <span class="proj-badge badge-pd">Analog / Low-Power VLSI</span>
+              <span class="proj-pill pill-pd">Analog &middot; Low-Power VLSI</span>
             </div>
-            <div class="proj-gallery">
+            <div class="proj-media">
               <img src="fig4_2_adiabatic_tg_mux_schematic.png" alt="Adiabatic TG 2:1 MUX Schematic in Cadence Virtuoso" class="zoomable" loading="lazy" />
               <img src="fig5_2_adiabatic_mux_waveform.png" alt="Adiabatic TG 2:1 MUX Transient Waveform" class="zoomable" loading="lazy" />
             </div>
@@ -333,18 +341,18 @@
             <div class="proj-tags">
               <span>Cadence Virtuoso</span><span>180nm CMOS</span><span>ECRL Adiabatic</span><span>75% Power Saved</span>
             </div>
-            <div class="proj-links">
+            <div class="proj-footer">
               <a href="https://github.com/MomerF/adiabatic-2to1-tg-mux-180nm" target="_blank" rel="noopener">GitHub Repo &amp; Plots ↗</a>
             </div>
           </article>
 
-          <!-- 3. GaN HEMT MMIC AI Fault Monitor (2026) -->
-          <article class="proj-card has-media" data-category="embedded rtl">
+          <!-- 3 -->
+          <article class="proj-card" data-category="embedded rtl">
             <div class="proj-top">
               <span class="proj-date">May 2026 – Jul 2026</span>
-              <span class="proj-badge badge-emb">VLSI Testing &amp; TinyML</span>
+              <span class="proj-pill pill-emb">VLSI Testing &middot; TinyML</span>
             </div>
-            <div class="proj-gallery single">
+            <div class="proj-media single">
               <img src="mmic_ml_comparison.png" alt="GaN HEMT MMIC SA0/SA1 Fault Detection ML Comparison" class="zoomable" loading="lazy" />
             </div>
             <h3>Ultra-Low-Power AI Fault Monitor for GaN HEMT MMICs</h3>
@@ -354,16 +362,16 @@
             <div class="proj-tags">
               <span>Verilog RTL</span><span>SA0/SA1 Faults</span><span>TFLite INT8</span><span>0.12 mW</span>
             </div>
-            <div class="proj-links">
+            <div class="proj-footer">
               <a href="https://github.com/MomerF/gan-mmic-ai-fault-monitor" target="_blank" rel="noopener">GitHub Repo &amp; Dataset ↗</a>
             </div>
           </article>
 
-          <!-- 4. Vending Machine SVA Verification (2026) -->
+          <!-- 4 -->
           <article class="proj-card" data-category="rtl">
             <div class="proj-top">
               <span class="proj-date">Mar 2026 – Jul 2026</span>
-              <span class="proj-badge badge-rtl">SystemVerilog &amp; SVA</span>
+              <span class="proj-pill pill-rtl">SystemVerilog &amp; SVA</span>
             </div>
             <h3>Vending Machine FSM Verification Using SVA</h3>
             <p class="proj-desc">
@@ -372,18 +380,18 @@
             <div class="proj-tags">
               <span>SystemVerilog</span><span>SVA</span><span>Cadence Xcelium</span><span>90% Coverage</span>
             </div>
-            <div class="proj-links">
+            <div class="proj-footer">
               <a href="https://github.com/MomerF/vending-machine-sva-verification" target="_blank" rel="noopener">View RTL &amp; Testbench ↗</a>
             </div>
           </article>
 
-          <!-- 5. QNX RTOS Dining Philosophers (2026) -->
-          <article class="proj-card has-media" data-category="embedded">
+          <!-- 5 -->
+          <article class="proj-card" data-category="embedded">
             <div class="proj-top">
               <span class="proj-date">Mar 2026 – Jun 2026</span>
-              <span class="proj-badge badge-emb">RTOS &amp; IPC</span>
+              <span class="proj-pill pill-emb">RTOS &amp; IPC</span>
             </div>
-            <div class="proj-gallery single">
+            <div class="proj-media single">
               <img src="qnx_dpp_dashboard.png" alt="QNX-Style Dining Philosophers RTOS 8-Panel Dashboard" class="zoomable" loading="lazy" />
             </div>
             <h3>QNX-Style Priority-Aware RTOS Simulation</h3>
@@ -393,16 +401,16 @@
             <div class="proj-tags">
               <span>QNX RTOS</span><span>Pulse IPC</span><span>PIP &amp; EDF</span><span>Python</span>
             </div>
-            <div class="proj-links">
+            <div class="proj-footer">
               <a href="https://github.com/MomerF/qnx-rtos-dining-philosophers" target="_blank" rel="noopener">View Simulation &amp; Code ↗</a>
             </div>
           </article>
 
-          <!-- 6. Memory Block Element Design & Layout (2026) -->
+          <!-- 6 -->
           <article class="proj-card" data-category="pd">
             <div class="proj-top">
               <span class="proj-date">Jan 2026 – Apr 2026</span>
-              <span class="proj-badge badge-pd">Custom IC Layout</span>
+              <span class="proj-pill pill-pd">Custom IC Layout</span>
             </div>
             <h3>Memory Block Element Design &amp; Custom Layout</h3>
             <p class="proj-desc">
@@ -413,11 +421,11 @@
             </div>
           </article>
 
-          <!-- 7. AES-128 OpenROAD Physical Design (Jul 2025) -->
+          <!-- 7 -->
           <article class="proj-card" data-category="pd">
             <div class="proj-top">
               <span class="proj-date">Jul 2025</span>
-              <span class="proj-badge badge-pd">Physical Design (PnR)</span>
+              <span class="proj-pill pill-pd">Physical Design (PnR)</span>
             </div>
             <h3>AES-128 Core Physical Design (OpenROAD)</h3>
             <p class="proj-desc">
@@ -426,16 +434,16 @@
             <div class="proj-tags">
               <span>OpenROAD</span><span>RTL-to-GDSII</span><span>Floorplan</span><span>CTS &amp; Routing</span>
             </div>
-            <div class="proj-links">
+            <div class="proj-footer">
               <a href="https://github.com/MomerF/aes128_openroad_project" target="_blank" rel="noopener">GitHub Repo ↗</a>
             </div>
           </article>
 
-          <!-- 8. ORCA TOP Physical Design (Jan - Jul 2025) -->
+          <!-- 8 -->
           <article class="proj-card" data-category="pd">
             <div class="proj-top">
               <span class="proj-date">Jan 2025 – Jul 2025</span>
-              <span class="proj-badge badge-pd">Physical Design (28nm/32nm)</span>
+              <span class="proj-pill pill-pd">Physical Design &middot; 28nm/32nm</span>
             </div>
             <h3>ORCA TOP Physical Design Implementation</h3>
             <p class="proj-desc">
@@ -446,11 +454,11 @@
             </div>
           </article>
 
-          <!-- 9. EEG Hand Gesture Recognition (2024) -->
+          <!-- 9 -->
           <article class="proj-card" data-category="embedded">
             <div class="proj-top">
               <span class="proj-date">Jan 2024 – May 2024</span>
-              <span class="proj-badge badge-emb">B.Tech Capstone</span>
+              <span class="proj-pill pill-emb">B.Tech Capstone</span>
             </div>
             <h3>EEG-Based Hand Gesture Recognition</h3>
             <p class="proj-desc">
@@ -464,16 +472,16 @@
       </div>
     </section>
 
-    <!-- EDA Toolchain & Skills -->
-    <section id="skills" class="section section-alt">
+    <!-- Skills Matrix -->
+    <section id="skills" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker">// EDA TOOLCHAIN &amp; CORE COMPETENCIES</span>
-          <h2>Technical Skills Matrix</h2>
+          <span class="section-label">EDA TOOLCHAIN &amp; COMPETENCIES</span>
+          <h2>Technical Skills</h2>
         </div>
 
         <div class="skills-grid">
-          <div class="skill-card">
+          <div class="skill-box">
             <h3>ASIC Physical Design (Primary)</h3>
             <div class="skill-chips">
               <span>Synopsys IC Compiler (ICC)</span><span>OpenROAD</span><span>Cadence Genus</span><span>Cadence Tempus</span>
@@ -483,16 +491,16 @@
             </div>
           </div>
 
-          <div class="skill-card">
+          <div class="skill-box">
             <h3>Analog &amp; Custom IC Layout (Primary)</h3>
             <div class="skill-chips">
-              <span>Cadence Virtuoso</span><span>ADE Transient &amp; Power</span><span>Custom Layout</span>
-              <span>180nm–28nm CMOS</span><span>Adiabatic Logic (ECRL)</span><span>Memory Cell Layout</span>
-              <span>LTspice</span><span>KiCad</span>
+              <span>Cadence Virtuoso</span><span>ADE Transient &amp; Power</span><span>Semi &amp; Full-Custom Layout</span>
+              <span>Analog / Mixed-Signal (AMS)</span><span>DRC / LVS / Antenna / Density</span>
+              <span>180nm–28nm CMOS</span><span>Adiabatic Logic (ECRL)</span><span>LTspice</span>
             </div>
           </div>
 
-          <div class="skill-card">
+          <div class="skill-box">
             <h3>RTL, FPGA &amp; Verification</h3>
             <div class="skill-chips">
               <span>Xilinx Vivado</span><span>Zynq UltraScale+ RFSoC (ZU49DR)</span><span>VHDL</span>
@@ -501,7 +509,7 @@
             </div>
           </div>
 
-          <div class="skill-card">
+          <div class="skill-box">
             <h3>Scripting, Embedded &amp; Platforms</h3>
             <div class="skill-chips">
               <span>Tcl</span><span>Python</span><span>MATLAB</span><span>C / C++</span>
@@ -512,19 +520,19 @@
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="section">
+    <!-- Contact -->
+    <section id="contact" class="section section-tinted">
       <div class="container">
-        <div class="contact-card">
-          <span class="section-kicker">// GET IN TOUCH</span>
+        <div class="contact-box">
+          <span class="section-label">CONTACT</span>
           <h2>Open to VLSI &amp; Physical Design Opportunities</h2>
           <p>
-            Seeking entry-level / fresher roles in <strong>ASIC Physical Design</strong>, <strong>Analog &amp; Custom IC Layout</strong>, <strong>STA / Signoff</strong>, and <strong>VLSI / FPGA Hardware Engineering</strong> in Bengaluru and across India.
+            Seeking entry-level / fresher roles in <strong>ASIC Physical Design</strong>, <strong>Analog &amp; Custom IC Layout</strong>, <strong>STA / Signoff</strong>, and <strong>VLSI / FPGA Hardware Engineering</strong>.
           </p>
-          <div class="contact-links">
+          <div class="contact-actions">
             <a href="mailto:contact.omers.bus@gmail.com" class="btn btn-primary">contact.omers.bus@gmail.com</a>
-            <a href="https://www.linkedin.com/in/mohammed-omer-farooq-208276237" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn Profile ↗</a>
-            <a href="https://github.com/MomerF" target="_blank" rel="noopener" class="btn btn-outline">GitHub (@MomerF) ↗</a>
+            <a href="https://www.linkedin.com/in/mohammed-omer-farooq-208276237" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn Profile ↗</a>
+            <a href="https://github.com/MomerF" target="_blank" rel="noopener" class="btn btn-secondary">GitHub (@MomerF) ↗</a>
           </div>
         </div>
       </div>
@@ -533,12 +541,12 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>&copy; 2026 Mohammed Omer Farooq &bull; M.Tech VLSI Design &amp; Embedded Systems</span>
-      <span class="footer-mono">RTL &rarr; PnR &rarr; STA &rarr; GDSII</span>
+      <span>&copy; 2026 Mohammed Omer Farooq &middot; Bengaluru, India</span>
+      <span class="footer-mono">RTL &rarr; Synthesis &rarr; PnR &rarr; STA &rarr; GDSII</span>
     </div>
   </footer>
 
-  <!-- Lightbox Modal for Schematics & Plots -->
+  <!-- Lightbox Modal -->
   <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog">
     <button id="lightbox-close" class="lightbox-close" aria-label="Close image preview">&times;</button>
     <img id="lightbox-img" src="" alt="" />

@@ -1,123 +1,5 @@
 /* ============================================================================
-   1. Animated VLSI Silicon Metal-Routing & Clock-Pulse Canvas Background
-   ============================================================================ */
-(function initVlsiCanvas() {
-  const canvas = document.getElementById('vlsi-bg');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-
-  let width, height, traces = [], pulses = [];
-  const GRID = 44;
-  const COLORS = [
-    'rgba(56, 189, 248, 0.20)',  // Metal 1 / Poly Cyan
-    'rgba(245, 158, 11, 0.16)',  // Metal 2 / Copper Amber
-    'rgba(16, 185, 129, 0.16)',  // Diffusion Emerald
-  ];
-  const PULSE_COLORS = ['#38bdf8', '#f59e0b', '#10b981'];
-
-  function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-    buildTraces();
-  }
-
-  function buildTraces() {
-    traces = [];
-    pulses = [];
-    const count = Math.min(28, Math.max(14, Math.floor(width / 55)));
-    for (let i = 0; i < count; i++) {
-      let x = Math.floor(Math.random() * (width / GRID)) * GRID;
-      let y = Math.floor(Math.random() * (height / GRID)) * GRID;
-      const pts = [{ x, y }];
-      const segs = 4 + Math.floor(Math.random() * 5);
-      let horiz = Math.random() > 0.5;
-      for (let s = 0; s < segs; s++) {
-        const len = (2 + Math.floor(Math.random() * 5)) * GRID * (Math.random() > 0.5 ? 1 : -1);
-        if (horiz) x = Math.max(0, Math.min(width, x + len));
-        else y = Math.max(0, Math.min(height, y + len));
-        pts.push({ x, y });
-        horiz = !horiz;
-      }
-      const colorIdx = i % COLORS.length;
-      traces.push({ pts, color: COLORS[colorIdx], pulseColor: PULSE_COLORS[colorIdx] });
-      pulses.push({
-        traceIdx: i,
-        seg: 0,
-        t: Math.random(),
-        speed: 0.004 + Math.random() * 0.006,
-      });
-    }
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, width, height);
-
-    // Subtle wafer grid
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.045)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    for (let x = 0; x < width; x += GRID) {
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, height);
-    }
-    for (let y = 0; y < height; y += GRID) {
-      ctx.moveTo(0, y);
-      ctx.lineTo(width, y);
-    }
-    ctx.stroke();
-
-    // Manhattan metal routing traces + vias
-    for (const tr of traces) {
-      ctx.strokeStyle = tr.color;
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      tr.pts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
-      ctx.stroke();
-
-      // Vias at start/end
-      const p0 = tr.pts[0];
-      const pN = tr.pts[tr.pts.length - 1];
-      ctx.fillStyle = tr.color;
-      ctx.fillRect(p0.x - 2.5, p0.y - 2.5, 5, 5);
-      ctx.beginPath();
-      ctx.arc(pN.x, pN.y, 3, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Moving signal/clock pulses along routing tracks
-    for (const pulse of pulses) {
-      const tr = traces[pulse.traceIdx];
-      if (!tr || tr.pts.length < 2) continue;
-      const a = tr.pts[pulse.seg];
-      const b = tr.pts[pulse.seg + 1];
-      const px = a.x + (b.x - a.x) * pulse.t;
-      const py = a.y + (b.y - a.y) * pulse.t;
-
-      ctx.beginPath();
-      ctx.fillStyle = tr.pulseColor;
-      ctx.shadowColor = tr.pulseColor;
-      ctx.shadowBlur = 10;
-      ctx.arc(px, py, 2.4, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-
-      pulse.t += pulse.speed;
-      if (pulse.t >= 1) {
-        pulse.t = 0;
-        pulse.seg = (pulse.seg + 1) % (tr.pts.length - 1);
-      }
-    }
-
-    requestAnimationFrame(draw);
-  }
-
-  window.addEventListener('resize', resize);
-  resize();
-  draw();
-})();
-
-/* ============================================================================
-   2. Interactive RTL-to-GDSII Flow Explorer
+   1. Interactive RTL-to-GDSII Flow Explorer
    ============================================================================ */
 const FLOW_STAGES = {
   rtl: {
@@ -172,19 +54,19 @@ const FLOW_STAGES = {
   },
   signoff: {
     title: '06. Physical Verification (DRC/LVS) & Analog Custom Layout',
-    desc: 'Signoff verification (DRC, LVS, ERC, DFM) alongside transistor-level schematic capture, transient power analysis, and full-custom CMOS layout in Cadence Virtuoso.',
-    tools: ['Cadence Virtuoso', 'DRC / LVS / DFM', '180nm CMOS', 'ADE / ViVA'],
+    desc: 'Signoff verification (DRC, LVS, Antenna, Density, DFM) alongside transistor-level schematic capture, transient power analysis, and full-custom CMOS layout in Cadence Virtuoso.',
+    tools: ['Cadence Virtuoso', 'DRC / LVS / Antenna / Density', '180nm CMOS', 'ADE / ViVA', 'LTspice'],
     highlights: [
       '180nm CMOS ECRL Adiabatic 2:1 TG-MUX achieving 75% power reduction (20 µW → 5 µW)',
       'Memory block element transistor-level schematic simulation and DRC/LVS-clean custom layout',
-      'Physical verification signoff (DRC/LVS/DFM) across block-level ASIC PD flows'
+      '5-Day DSCE & NxtGate Semiconductors C2S EDA Tool – CADENCE hands-on training'
     ]
   }
 };
 
 (function initFlowExplorer() {
   const detail = document.getElementById('flow-detail');
-  const buttons = document.querySelectorAll('.flow-node');
+  const buttons = document.querySelectorAll('.step-btn');
   if (!detail || !buttons.length) return;
 
   function render(key) {
@@ -216,7 +98,7 @@ const FLOW_STAGES = {
 })();
 
 /* ============================================================================
-   3. Project Category Filter
+   2. Project Category Filter
    ============================================================================ */
 (function initProjectFilter() {
   const btns = document.querySelectorAll('.filter-btn');
@@ -235,7 +117,7 @@ const FLOW_STAGES = {
 })();
 
 /* ============================================================================
-   4. Schematic & Plot Lightbox Viewer
+   3. Schematic & Plot Lightbox Viewer
    ============================================================================ */
 (function initLightbox() {
   const lb = document.getElementById('lightbox');
