@@ -11,6 +11,15 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Futuristic Light-Mode VLSI Canvas (PD Routing, RTL Clock Waveforms, Analog/Macro Floorplan) -->
+  <canvas id="vlsi-canvas" aria-hidden="true"></canvas>
+
+  <!-- Precision EDA Layout Probe Cursor (Cadence Virtuoso / ICC inspired) -->
+  <div id="eda-cursor" class="eda-cursor" aria-hidden="true">
+    <div class="eda-reticle"></div>
+    <div id="eda-coords" class="eda-coords">X: 000µm &nbsp;Y: 000µm</div>
+  </div>
+
   <!-- Subtle CAD Blueprint Line-Art Watermarks (Static, Crisp, Low-Contrast) -->
   <div class="blueprint-marks" aria-hidden="true">
     <svg class="bp-svg bp-dff" viewBox="0 0 220 160" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -60,6 +69,7 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="nav-actions">
+        <button id="fx-toggle" class="fx-toggle" type="button" title="Toggle VLSI background &amp; EDA cursor animations">VLSI FX: ON</button>
         <a href="https://github.com/MomerF" target="_blank" rel="noopener" class="nav-link-btn">GitHub ↗</a>
         <a href="https://www.linkedin.com/in/mohammed-omer-farooq-208276237" target="_blank" rel="noopener" class="nav-cta">LinkedIn ↗</a>
       </div>
